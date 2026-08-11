@@ -127,15 +127,15 @@ export function skuId(deviceId: string, size: string, strength: string): string 
 }
 
 /**
- * Placeholder launch pricing, flat per device category (consistent with how
- * most screen-protector brands price — same product regardless of the
- * specific model). Adjust once real pricing is set.
+ * Launch pricing, flat per device category (consistent with how most
+ * screen-protector brands price — same product regardless of the specific
+ * model).
  */
 const CATEGORY_PRICE: Record<DeviceCategory, number> = {
-  iphone: 59.99,
-  'apple-watch': 49.99,
-  'galaxy-phone': 59.99,
-  'galaxy-watch': 49.99,
+  iphone: 27.99,
+  'apple-watch': 19.99,
+  'galaxy-phone': 27.99,
+  'galaxy-watch': 19.99,
 }
 
 export interface Product {

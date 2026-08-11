@@ -1,6 +1,7 @@
 import { motion } from 'framer-motion'
 import ScrollReveal from '../components/ScrollReveal'
 import PatentBadge from '../components/PatentBadge'
+import { usePageTitle } from '../hooks/usePageTitle'
 
 const FOUNDERS = [
   {
@@ -27,6 +28,7 @@ const VALUES = [
 ]
 
 export default function About() {
+  usePageTitle('About', 'The founder story behind Lens Vision LLC and the Lens Vision Pro screen protector.')
   return (
     <div>
       {/* Hero */}

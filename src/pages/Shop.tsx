@@ -2,11 +2,13 @@ import { useMemo, useState } from 'react'
 import { motion } from 'framer-motion'
 import ProductCard from '../components/ProductCard'
 import ScrollReveal from '../components/ScrollReveal'
+import { usePageTitle } from '../hooks/usePageTitle'
 import { CATEGORIES, PRODUCTS, totalSkuCount, type DeviceCategory } from '../data/devices'
 
 type FilterCategory = DeviceCategory | 'all'
 
 export default function Shop() {
+  usePageTitle('Shop', 'Find your device and magnification strength across iPhone, Apple Watch, Samsung Galaxy, and Galaxy Watch.')
   const [category, setCategory] = useState<FilterCategory>('all')
   const [query, setQuery] = useState('')
 

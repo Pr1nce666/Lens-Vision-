@@ -53,22 +53,23 @@ export default function Footer() {
           </div>
 
           <div>
-            <h4 className="text-sm font-semibold text-white">Company</h4>
+            <h4 className="text-sm font-semibold text-white">Support</h4>
             <ul className="mt-4 space-y-2.5 text-sm">
-              <li>Lens Vision LLC</li>
+              <li><Link to="/faq" className="hover:text-white">FAQ</Link></li>
+              <li><Link to="/shipping-returns" className="hover:text-white">Shipping &amp; Returns</Link></li>
               <li>
                 <a href="mailto:hello@lensvisionpro.com" className="hover:text-white">
                   hello@lensvisionpro.com
                 </a>
               </li>
-              <li>lensvisionpro.com</li>
             </ul>
           </div>
 
           <div>
             <h4 className="text-sm font-semibold text-white">Legal</h4>
             <ul className="mt-4 space-y-2.5 text-sm">
-              <li>Provisional patent filed 07/15/2026</li>
+              <li><Link to="/terms" className="hover:text-white">Terms of Service</Link></li>
+              <li><Link to="/privacy" className="hover:text-white">Privacy Policy</Link></li>
               <li>USPTO — Patent Pending</li>
             </ul>
           </div>

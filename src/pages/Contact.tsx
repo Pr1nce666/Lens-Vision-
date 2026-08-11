@@ -1,6 +1,7 @@
 import { useState, type FormEvent } from 'react'
 import { motion } from 'framer-motion'
 import ScrollReveal from '../components/ScrollReveal'
+import { usePageTitle } from '../hooks/usePageTitle'
 
 interface FormState {
   name: string
@@ -12,6 +13,7 @@ interface FormState {
 const INITIAL_STATE: FormState = { name: '', email: '', subject: '', message: '' }
 
 export default function Contact() {
+  usePageTitle('Contact', 'Get in touch with the Lens Vision Pro team.')
   const [form, setForm] = useState<FormState>(INITIAL_STATE)
   const [status, setStatus] = useState<'idle' | 'submitting' | 'success' | 'error'>('idle')
 

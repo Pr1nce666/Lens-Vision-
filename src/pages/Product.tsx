@@ -3,6 +3,7 @@ import { motion } from 'framer-motion'
 import { Link } from 'react-router-dom'
 import PatentBadge from '../components/PatentBadge'
 import ScrollReveal from '../components/ScrollReveal'
+import { usePageTitle } from '../hooks/usePageTitle'
 import { STRENGTHS } from '../data/devices'
 
 const LayerStack3D = lazy(() => import('../components/LayerStack3D'))
@@ -49,6 +50,8 @@ const LAYERS = [
 ]
 
 export default function Product() {
+  usePageTitle('Product', 'A five-layer optical stack with 13 magnification strengths, from +1.00 to +4.00.')
+
   return (
     <div>
       {/* Hero */}

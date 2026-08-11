@@ -139,9 +139,9 @@ export default function Product() {
           <ScrollReveal delay={0.2} className="mt-10 text-center">
             <Link
               to="/devices"
-              className="inline-block rounded-full bg-gradient-to-r from-blue-500 to-blue-700 px-8 py-3.5 text-sm font-semibold text-white shadow-glow transition hover:brightness-110"
+              className="inline-block rounded-lg bg-white px-8 py-3.5 text-sm font-semibold text-navy-900 shadow-soft transition hover:scale-[1.03] active:scale-[0.98]"
             >
-              Find Your Strength &amp; Device
+              Find Your Fit &amp; Shop Now
             </Link>
           </ScrollReveal>
         </div>

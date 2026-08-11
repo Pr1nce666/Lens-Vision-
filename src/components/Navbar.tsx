@@ -1,16 +1,41 @@
 import { useEffect, useState } from 'react'
 import { Link, NavLink } from 'react-router-dom'
+import { useCart } from '../context/CartContext'
 
 const NAV_LINKS = [
   { to: '/product', label: 'Product' },
-  { to: '/devices', label: 'Devices' },
+  { to: '/devices', label: 'Shop' },
   { to: '/about', label: 'About' },
   { to: '/contact', label: 'Contact' },
 ]
 
+function CartButton({ onClick, dark = false }: { onClick: () => void; dark?: boolean }) {
+  const { itemCount } = useCart()
+  return (
+    <button
+      onClick={onClick}
+      aria-label="Open cart"
+      className={`relative flex h-10 w-10 items-center justify-center rounded-lg transition ${
+        dark ? 'text-navy-900 hover:bg-navy-900/5' : 'text-white hover:bg-white/10'
+      }`}
+    >
+      <svg viewBox="0 0 24 24" fill="none" className="h-5 w-5">
+        <path d="M4 6h16l-1.5 10.5a2 2 0 0 1-2 1.5H7.5a2 2 0 0 1-2-1.5L4 6Z" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" />
+        <path d="M8 6V5a4 4 0 0 1 8 0v1" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+      </svg>
+      {itemCount > 0 && (
+        <span className="absolute -right-0.5 -top-0.5 flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-blue-500 px-1 text-[10px] font-bold text-white">
+          {itemCount}
+        </span>
+      )}
+    </button>
+  )
+}
+
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false)
   const [open, setOpen] = useState(false)
+  const { openCart } = useCart()
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 12)
@@ -49,27 +74,31 @@ export default function Navbar() {
               {link.label}
             </NavLink>
           ))}
+          <CartButton onClick={openCart} />
           <Link
-            to="/#waitlist"
-            className="rounded-full bg-gradient-to-r from-blue-500 to-blue-700 px-5 py-2.5 text-sm font-semibold text-white shadow-glow transition hover:brightness-110 active:scale-[0.98]"
+            to="/devices"
+            className="rounded-lg bg-white px-5 py-2.5 text-sm font-semibold text-navy-900 shadow-soft transition hover:scale-[1.03] hover:brightness-95 active:scale-[0.98]"
           >
-            Join Waitlist
+            Shop Now
           </Link>
         </div>
 
-        <button
-          className="flex h-10 w-10 items-center justify-center rounded-lg text-white md:hidden"
-          onClick={() => setOpen((v) => !v)}
-          aria-label="Toggle menu"
-        >
-          <svg viewBox="0 0 24 24" fill="none" className="h-6 w-6">
-            {open ? (
-              <path d="M6 6l12 12M18 6L6 18" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
-            ) : (
-              <path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
-            )}
-          </svg>
-        </button>
+        <div className="flex items-center gap-1 md:hidden">
+          <CartButton onClick={openCart} />
+          <button
+            className="flex h-10 w-10 items-center justify-center rounded-lg text-white"
+            onClick={() => setOpen((v) => !v)}
+            aria-label="Toggle menu"
+          >
+            <svg viewBox="0 0 24 24" fill="none" className="h-6 w-6">
+              {open ? (
+                <path d="M6 6l12 12M18 6L6 18" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+              ) : (
+                <path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+              )}
+            </svg>
+          </button>
+        </div>
       </nav>
 
       {open && (
@@ -90,11 +119,11 @@ export default function Navbar() {
               </NavLink>
             ))}
             <Link
-              to="/#waitlist"
+              to="/devices"
               onClick={() => setOpen(false)}
-              className="mt-2 rounded-full bg-gradient-to-r from-blue-500 to-blue-700 px-5 py-3 text-center text-sm font-semibold text-white"
+              className="mt-2 rounded-lg bg-white px-5 py-3 text-center text-sm font-semibold text-navy-900"
             >
-              Join Waitlist
+              Shop Now
             </Link>
           </div>
         </div>

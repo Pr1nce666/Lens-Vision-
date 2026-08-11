@@ -56,7 +56,7 @@ export default function WaitlistForm({ variant = 'dark', className = '' }: Waitl
             if (status === 'error') setStatus('idle')
           }}
           placeholder="you@example.com"
-          className={`w-full rounded-full px-5 py-3.5 text-sm outline-none transition focus:ring-2 ${
+          className={`w-full rounded-lg px-5 py-3.5 text-sm outline-none transition focus:ring-2 ${
             isDark
               ? 'border border-white/20 bg-white/10 text-white placeholder:text-white/50 focus:ring-blue-400'
               : 'border border-navy-900/15 bg-white text-navy-900 placeholder:text-navy-900/40 focus:ring-blue-500'
@@ -71,7 +71,7 @@ export default function WaitlistForm({ variant = 'dark', className = '' }: Waitl
       <button
         type="submit"
         disabled={status === 'submitting'}
-        className="whitespace-nowrap rounded-full bg-gradient-to-r from-blue-500 to-blue-700 px-7 py-3.5 text-sm font-semibold text-white shadow-glow transition hover:brightness-110 active:scale-[0.98] disabled:opacity-70"
+        className="whitespace-nowrap rounded-lg bg-navy-900 px-7 py-3.5 text-sm font-semibold text-white shadow-soft transition hover:scale-[1.03] hover:bg-navy-800 active:scale-[0.98] disabled:opacity-70 disabled:hover:scale-100"
       >
         {status === 'submitting' ? 'Joining…' : 'Join the Waitlist'}
       </button>

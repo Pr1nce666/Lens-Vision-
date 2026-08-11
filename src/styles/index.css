@@ -25,7 +25,7 @@ body {
   background: #f1f5f9;
 }
 ::-webkit-scrollbar-thumb {
-  background: #1D6FB8;
+  background: #3B82F6;
   border-radius: 999px;
 }
 
@@ -34,7 +34,7 @@ body {
 }
 
 .text-gradient {
-  background: linear-gradient(135deg, #1D6FB8 0%, #4B9FE3 100%);
+  background: linear-gradient(135deg, #2563EB 0%, #60A5FA 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -48,10 +48,19 @@ body {
 }
 
 .shimmer-text {
-  background: linear-gradient(90deg, #EAF4FF 0%, #4B9FE3 25%, #EAF4FF 50%, #4B9FE3 75%, #EAF4FF 100%);
+  background: linear-gradient(90deg, #EFF6FF 0%, #60A5FA 25%, #EFF6FF 50%, #60A5FA 75%, #EFF6FF 100%);
   background-size: 200% auto;
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
   animation: shimmer 4s linear infinite;
+}
+
+/* Scroll-triggered stagger helper — used with framer-motion viewport stagger */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
 }

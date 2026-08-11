@@ -129,7 +129,7 @@ export default function Contact() {
                 </p>
                 <button
                   onClick={() => setStatus('idle')}
-                  className="mt-6 rounded-full border border-navy-900/15 px-5 py-2.5 text-sm font-medium text-navy-900 transition hover:bg-navy-900/5"
+                  className="mt-6 rounded-lg border border-navy-900/15 px-5 py-2.5 text-sm font-medium text-navy-900 transition hover:bg-navy-900/5"
                 >
                   Send another message
                 </button>
@@ -200,7 +200,7 @@ export default function Contact() {
                 <button
                   type="submit"
                   disabled={status === 'submitting'}
-                  className="mt-6 w-full rounded-full bg-gradient-to-r from-blue-500 to-blue-700 px-7 py-3.5 text-sm font-semibold text-white shadow-glow transition hover:brightness-110 active:scale-[0.98] disabled:opacity-70 sm:w-auto"
+                  className="mt-6 w-full rounded-lg bg-navy-900 px-7 py-3.5 text-sm font-semibold text-white shadow-soft transition hover:scale-[1.03] hover:bg-navy-800 active:scale-[0.98] disabled:opacity-70 disabled:hover:scale-100 sm:w-auto"
                 >
                   {status === 'submitting' ? 'Sending…' : 'Send Message'}
                 </button>

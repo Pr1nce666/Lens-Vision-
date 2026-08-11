@@ -13,11 +13,11 @@ interface LayerDef {
 }
 
 const LAYERS: LayerDef[] = [
-  { color: '#7fb8e6', opacity: 0.55, metalness: 0.1, roughness: 0.15, transmission: 0.6 }, // hard-coat
-  { color: '#bfe3ff', opacity: 0.75, metalness: 0.0, roughness: 0.05, transmission: 0.85 }, // PMMA micro-lens array
-  { color: '#e8f3fb', opacity: 0.9, metalness: 0.05, roughness: 0.08, transmission: 0.7 }, // aluminosilicate glass
-  { color: '#9fd0f0', opacity: 0.7, metalness: 0.0, roughness: 0.3, transmission: 0.5 }, // shatter-guard film
-  { color: '#1D6FB8', opacity: 0.85, metalness: 0.2, roughness: 0.4 }, // silicone adhesive
+  { color: '#93C5FD', opacity: 0.55, metalness: 0.1, roughness: 0.15, transmission: 0.6 }, // hard-coat
+  { color: '#BFDBFE', opacity: 0.75, metalness: 0.0, roughness: 0.05, transmission: 0.85 }, // PMMA micro-lens array
+  { color: '#EFF6FF', opacity: 0.9, metalness: 0.05, roughness: 0.08, transmission: 0.7 }, // aluminosilicate glass
+  { color: '#60A5FA', opacity: 0.7, metalness: 0.0, roughness: 0.3, transmission: 0.5 }, // shatter-guard film
+  { color: '#3B82F6', opacity: 0.85, metalness: 0.2, roughness: 0.4 }, // silicone adhesive
 ]
 
 function ExplodedStack({ exploded, hovered, setHovered }: { exploded: boolean; hovered: number | null; setHovered: (i: number | null) => void }) {
@@ -53,7 +53,7 @@ function ExplodedStack({ exploded, hovered, setHovered }: { exploded: boolean; h
                 transmission={layer.transmission ?? 0}
                 thickness={0.3}
                 clearcoat={0.6}
-                emissive={isHovered ? '#1D6FB8' : '#000000'}
+                emissive={isHovered ? '#3B82F6' : '#000000'}
                 emissiveIntensity={isHovered ? 0.15 : 0}
               />
             </RoundedBox>
@@ -68,13 +68,13 @@ function Scene({ exploded, hovered, setHovered }: { exploded: boolean; hovered: 
   useStudioEnvironment()
   return (
     <>
-      <hemisphereLight color="#EAF4FF" groundColor="#0B2545" intensity={0.65} />
+      <hemisphereLight color="#EFF6FF" groundColor="#0A1F44" intensity={0.65} />
       <ambientLight intensity={0.4} />
-      <spotLight position={[6, 8, 6]} angle={0.4} penumbra={1} intensity={2.2} color="#EAF4FF" />
-      <spotLight position={[-6, -4, 4]} angle={0.4} penumbra={1} intensity={1.1} color="#1D6FB8" />
-      <pointLight position={[4, -3, 3]} intensity={0.5} color="#4B9FE3" />
+      <spotLight position={[6, 8, 6]} angle={0.4} penumbra={1} intensity={2.2} color="#EFF6FF" />
+      <spotLight position={[-6, -4, 4]} angle={0.4} penumbra={1} intensity={1.1} color="#3B82F6" />
+      <pointLight position={[4, -3, 3]} intensity={0.5} color="#60A5FA" />
       <ExplodedStack exploded={exploded} hovered={hovered} setHovered={setHovered} />
-      <ContactShadows position={[0, -2.2, 0]} opacity={0.4} scale={10} blur={2.4} far={4} color="#0B2545" />
+      <ContactShadows position={[0, -2.2, 0]} opacity={0.4} scale={10} blur={2.4} far={4} color="#0A1F44" />
       <OrbitControls enableZoom={false} enablePan={false} autoRotate={false} minPolarAngle={Math.PI / 3} maxPolarAngle={Math.PI / 1.6} />
     </>
   )

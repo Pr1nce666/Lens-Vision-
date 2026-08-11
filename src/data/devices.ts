@@ -125,3 +125,43 @@ export function totalSkuCount(): number {
 export function skuId(deviceId: string, size: string, strength: string): string {
   return `${deviceId}__${size.replace(/[^\w.]/g, '')}__${strength.replace('+', 'p').replace('.', '')}`
 }
+
+/**
+ * Placeholder launch pricing, flat per device category (consistent with how
+ * most screen-protector brands price — same product regardless of the
+ * specific model). Adjust once real pricing is set.
+ */
+const CATEGORY_PRICE: Record<DeviceCategory, number> = {
+  iphone: 59.99,
+  'apple-watch': 49.99,
+  'galaxy-phone': 59.99,
+  'galaxy-watch': 49.99,
+}
+
+export interface Product {
+  /** unique per device + size, independent of strength */
+  id: string
+  deviceId: string
+  name: string
+  category: DeviceCategory
+  size: string
+  year: number
+  price: number
+}
+
+/** One product per device + case/screen size — the unit a shopper actually buys, before picking a strength. */
+export const PRODUCTS: Product[] = ALL_DEVICES.flatMap((device) =>
+  device.sizes.map((size) => ({
+    id: `${device.id}--${size.replace(/[^\w.]/g, '')}`,
+    deviceId: device.id,
+    name: device.name,
+    category: device.category,
+    size,
+    year: device.year,
+    price: CATEGORY_PRICE[device.category],
+  })),
+)
+
+export function productsByCategory(category: DeviceCategory): Product[] {
+  return PRODUCTS.filter((p) => p.category === category)
+}
